@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Arabic, RTL, phone-first UI; all colors come from tokens in `src/styles.css`. Why: single owner uses it on a phone.
+- Signed-in pages live under `src/routes/_authenticated/` and read/write through the browser Supabase client with owner-only RLS; helpers are in `src/lib/data.ts`. Why: one private account, no server logic needed for plain reads and writes.
+- Status and selection rules are pure functions in `src/lib/mastery.ts` and `src/lib/selection.ts`, tested in `src/test/`. Why: they are agreed business rules.
+- Book text is stored in the database, with mathematics between `$…$` rendered by `MathText` (KaTeX). Content is loaded by SQL from the owner's pages, never authored in code or invented.
+- A test record (`session_items`) freezes `status_before`/`status_after`; `question_states` holds only the current status. Why: old records must not change.

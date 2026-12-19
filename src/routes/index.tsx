@@ -1,23 +1,29 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "محاكي القدرات – القسم الكمي" },
+      { name: "description", content: "موقع خاص للمراجعة والتدريب على القسم الكمي من اختبار القدرات." },
+      { property: "og:title", content: "محاكي القدرات – القسم الكمي" },
+      { property: "og:description", content: "موقع خاص للمراجعة والتدريب على القسم الكمي." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
+      <span className="rounded-full bg-accent px-4 py-1 text-sm text-accent-foreground">الباب الأول · الباب الحسابي</span>
+      <h1 className="text-4xl font-bold leading-tight">محاكي القدرات</h1>
+      <p className="max-w-xs text-muted-foreground">موقع خاص بصاحبه للمراجعة والتدريب على القسم الكمي.</p>
+      <Button asChild size="lg" className="h-12 px-10 text-base">
+        <Link to="/home">دخول</Link>
+      </Button>
+    </main>
   );
 }
