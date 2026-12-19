@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Illustrated Book Builder
+
+ابي اجرب معك ابدا بناء الموقع الفعلي
+
+الخطة الكاملة للموقع، مع كل التفاصيل والقرارات المتفق عليها، في الملف المرفق plan.md، وهي المرجع للبناء. صفحات الكتاب المصوّرة لم تُرفع بعد، فلا تُختلق نصوص القواعد أو الأسئلة.
 
 This project was built with [Lovable](https://lovable.dev).
 
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1bcb3180-0c44-4619-b29b-1cb48945e963).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
